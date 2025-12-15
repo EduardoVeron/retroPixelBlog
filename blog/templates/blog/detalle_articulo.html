@@ -1,0 +1,88 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ articulo.titulo }}{% endblock %}
+
+{% block content %}
+    <div class="card" style="background-color: #0f3460; padding: 30px;">
+        <h1 style="color: #f4c430;">{{ articulo.titulo }}</h1>
+        <p>
+            **Autor:** {{ articulo.autor.username }} | 
+            **Categoría:** {{ articulo.categoria.nombre|default:"Sin categoría" }} | 
+            **Publicado:** {{ articulo.fecha_creacion|date:"d M Y" }}
+            
+            {% if articulo.estado != 'publicado' %}
+                <span style="color: yellow; margin-left: 10px;">(BORRADOR)</span>
+            {% endif %}
+        </p>
+
+        {% if user.is_authenticated and user.is_superuser or user == articulo.autor %}
+            <div style="margin-bottom: 20px;">
+                <a href="{% url 'blog:articulo_editar' slug=articulo.slug %}" style="background-color: #00ff00; color: black; padding: 8px 15px; text-decoration: none; border-radius: 5px;">
+                    Editar Artículo
+                </a>
+                <a href="{% url 'blog:articulo_eliminar' slug=articulo.slug %}" style="background-color: #e94560; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px;">
+                    Eliminar Artículo
+                </a>
+            </div>
+        {% endif %}
+        
+        <div style="line-height: 1.6; color: #fff;">
+            {{ articulo.contenido|linebreaksbr }}
+        </div>
+    </div>
+
+    <h3 style="margin-top: 40px; border-bottom: 2px solid #e94560; padding-bottom: 10px;">
+        💬 Comentarios ({{ comentarios.count }})
+    </h3>
+
+    {% for comentario in comentarios %}
+        <div class="card" style="margin-left: 20px; border-left: 3px solid #f4c430;">
+            <p style="font-style: italic;">"{{ comentario.cuerpo }}"</p>
+            <p>
+                **Por:** {% if comentario.autor %}
+                    {{ comentario.autor.username }} (Miembro)
+                {% else %}
+                    {{ comentario.nombre_anonimo }} (Visitante)
+                {% endif %}
+                | {{ comentario.fecha_creacion|timesince }} atrás.
+            </p>
+        </div>
+    {% empty %}
+        <p>Sé el primero en comentar este artículo.</p>
+    {% endfor %}
+
+    <h4 style="margin-top: 30px; border-bottom: 2px solid #f4c430; padding-bottom: 10px;">
+        Deja un Comentario:
+    </h4>
+
+    <form method="post" action="{% url 'blog:detalle_articulo' slug=articulo.slug %}">
+        {% csrf_token %}
+        
+        {% if not user.is_authenticated %}
+            <p>
+                {{ form_comentario.nombre_anonimo.label_tag }}
+                {{ form_comentario.nombre_anonimo }}
+            </p>
+            <p>
+                {{ form_comentario.email_anonimo.label_tag }}
+                {{ form_comentario.email_anonimo }}
+            </p>
+        {% endif %}
+        
+        <p>
+            {{ form_comentario.cuerpo.label_tag }}
+            {{ form_comentario.cuerpo }}
+        </p>
+
+        <button type="submit" style="background-color: #00ff00; color: black; padding: 10px 20px; border: none; cursor: pointer;">
+            Enviar comentario
+        </button>
+        
+        {% if not user.is_superuser %}
+            <p style="margin-top: 10px; color: #f4c430; font-size: 0.9em;">
+                * Tu comentario será revisado por un administrador antes de ser publicado.
+            </p>
+        {% endif %}
+    </form>
+
+{% endblock %}

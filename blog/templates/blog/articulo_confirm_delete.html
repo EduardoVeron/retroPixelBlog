@@ -1,0 +1,21 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Eliminar Artículo{% endblock %}
+
+{% block content %}
+    <h2>🗑️ Confirmar Eliminación</h2>
+    
+    <p style="color: #e94560; font-weight: bold;">
+        ¿Estás seguro de que quieres eliminar permanentemente el artículo: **"{{ articulo.titulo }}"**?
+    </p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #e94560; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+            Confirmar Eliminación
+        </button>
+        <a href="{% url 'blog:detalle_articulo' slug=articulo.slug %}" style="margin-left: 15px; color: #f4c430;">
+            Cancelar y Volver
+        </a>
+    </form>
+{% endblock %}

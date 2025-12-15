@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Iniciar Sesión</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <p style="color: red;">
+                    Nombre de usuario y/o contraseña incorrectos. Por favor, inténtalo de nuevo.
+                </p>
+            {% endif %}
+
+            {{ form.as_p }}
+            
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+
+        <p style="margin-top: 20px;">
+            ¿Necesitas una cuenta? <a href="{% url 'blog:registro_usuario' %}">Regístrate aquí</a>.
+        </p>
+    </div>
+{% endblock %}

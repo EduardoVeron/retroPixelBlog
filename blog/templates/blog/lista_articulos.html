@@ -1,0 +1,58 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Últimos Artículos{% endblock %}
+
+{% block content %}
+    <h2>📺 Últimas Entradas de RetroPixel</h2>
+
+    <form method="GET" action="." style="margin-bottom: 20px;">
+        <input type="text" name="q" placeholder="Buscar título/autor..." value="{{ busqueda|default:'' }}">
+        
+        <label for="categoria">Categoría:</label>
+        <select name="categoria" id="categoria">
+            <option value="">Todas</option>
+            {% for cat in categorias %}
+                <option value="{{ cat.slug }}" {% if cat.slug == request.GET.categoria %}selected{% endif %}>{{ cat.nombre }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="orden">Ordenar por:</label>
+        <select name="orden" id="orden">
+            <option value="-fecha_creacion" {% if filtro_orden == '-fecha_creacion' %}selected{% endif %}>Más Recientes</option>
+            <option value="fecha_creacion" {% if filtro_orden == 'fecha_creacion' %}selected{% endif %}>Más Antiguos</option>
+            <option value="titulo" {% if filtro_orden == 'titulo' %}selected{% endif %}>Título (A-Z)</option>
+            <option value="-titulo" {% if filtro_orden == '-titulo' %}selected{% endif %}>Título (Z-A)</option>
+        </select>
+        
+        <button type="submit">Aplicar Filtros</button>
+    </form>
+
+    {% for articulo in page_obj %}
+        <div class="card">
+            <h2><a href="{% url 'blog:detalle_articulo' slug=articulo.slug %}">{{ articulo.titulo }}</a></h2>
+            <p>
+                Publicado por **{{ articulo.autor.username }}** en la categoría **{{ articulo.categoria.nombre|default:"Sin categoría" }}** el {{ articulo.fecha_creacion|date:"d M Y" }}.
+            </p>
+            <p>{{ articulo.contenido|truncatechars:150 }}</p>
+            <a href="{% url 'blog:detalle_articulo' slug=articulo.slug %}">Leer más...</a>
+        
+        </div>
+    {% empty %}
+        <p style="color: #f4c430;">No se encontraron artículos publicados con esos criterios.</p>
+    {% endfor %}
+    
+    <div class="pagination" style="text-align: center; margin-top: 20px;">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ busqueda|default:'' }}&categoria={{ request.GET.categoria|default:'' }}&orden={{ filtro_orden }}" style="color: #fff; margin-right: 10px;">&laquo; Anterior</a>
+        {% endif %}
+        
+        <span style="color: #fff;">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+        </span>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&q={{ busqueda|default:'' }}&categoria={{ request.GET.categoria|default:'' }}&orden={{ filtro_orden }}" style="color: #fff; margin-left: 10px;">Siguiente &raquo;</a>
+        {% endif %}
+    </div>
+
+{% endblock %}

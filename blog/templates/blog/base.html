@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroPixel Blog - {% block title %}Inicio{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #1a1a2e; color: #e94560; }
+        header { background-color: #0f3460; color: #fff; padding: 1em; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; padding-bottom: 80px; background-color: #3b3a5b; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+        footer { text-align: center; padding: 1em; background-color: #0f3460; color: #fff; width: 100%; margin-top: 20px;}
+        .card { background-color: #16213e; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .card h2 a { color: #f4c430; text-decoration: none; }
+        .user-info { float: right; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RetroPixel Blog</h1>
+        <nav>
+            <a href="{% url 'blog:lista_articulos' %}">Inicio</a>
+            <a href="#">Categorías</a> 
+            <a href="{% url 'blog:acerca_de' %}">Acerca de</a>
+            <a href="{% url 'blog:contacto' %}">Contacto</a>
+    
+            {% if user.is_authenticated %}
+                <a href="{% url 'blog:articulo_crear' %}" style="margin-left: 20px;" class="action-link edit-btn">
+                [ ➕ Crear Artículo ]
+                </a>
+             {% endif %}
+    
+            <div class="user-info">
+                {% if user.is_authenticated %}
+                    Hola, **{{ user.username }}** ({{ user.perfil.tipo_perfil|default:"Visitante"|capfirst }})
+                    <a href="{% url 'logout' %}">Desloguearse</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Loguearse</a> | 
+                    <a href="{% url 'blog:registro_usuario' %}">Registrarse</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 RetroPixel Blog. Desarrollado con Django.</p>
+        <p>Informatorio. Alumno: Verón Eduardo Marcelo. Comisión: 4</p>
+    </footer>
+</body>
+</html>

@@ -23,9 +23,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-9c47puxqfvcu6_*te6_(i8-rd532zq#$1ng^m1kxa$65ea9ugh'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['EduardoVeron.pythonanywhere.com']
+
+# 3. [Opcional pero recomendado] Añadir la carpeta STATIC ROOT
+# Esto le dice a Django dónde recopilar todos los archivos estáticos para el servidor
+import os 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Redirecciona a la raíz del blog después de iniciar sesión.
 LOGIN_REDIRECT_URL = '/'

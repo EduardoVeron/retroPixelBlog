@@ -1,0 +1,267 @@
+/* --- blog/static/blog/css/styles.css --- */
+
+/* 1. ESTILOS DE LAYOUT Y BASE (Extraídos de base.html) */
+
+body { 
+    /* Colores base que elegiste */
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    background-color: #0f3460; /* Fondo azul oscuro */
+    color: #fff; /* Color de texto base blanco */
+}
+
+/* Contenedor principal de contenido */
+.container { 
+    max-width: 1200px; 
+    margin: 20px auto; 
+    padding: 20px; 
+    padding-bottom: 80px; 
+    background-color: #0f3460; /* Usamos el mismo azul oscuro o uno ligeramente diferente */
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5); 
+}
+
+/* Header/Encabezado */
+header { 
+    background-color: #2c558c; /* Azul medio para el header */
+    color: #fff; 
+    padding: 1em; 
+    text-align: center; 
+    margin-bottom: 20px;
+}
+
+/* Navegación (Enlaces) */
+nav a { 
+    color: #fff; 
+    margin: 0 15px; 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: #f4c430; /* Amarillo en hover */
+}
+
+/* Información del Usuario (Login/Registro/Nombre) */
+.user-info { 
+    /* Para flotar a la derecha o usar flexbox en pantallas más grandes */
+    float: right; 
+    font-size: 0.9em;
+}
+
+/* Footer */
+footer { 
+    text-align: center; 
+    padding: 1em; 
+    background-color: #2c558c; 
+    color: #fff; 
+    width: 100%; 
+    margin-top: 20px;
+}
+
+/* Mensajes de Django */
+.messages {
+    list-style: none;
+    padding: 0;
+}
+.messages li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.success { background-color: #28a745; color: white; }
+.error { background-color: #dc3545; color: white; }
+.warning { background-color: #ffc107; color: #343a40; }
+
+
+/* 2. ESTILOS DE COMPONENTES (Usados en Home y Lista de Artículos) */
+
+/* Tarjetas de Artículo */
+.card { 
+    background-color: #1a1a1a; /* Fondo oscuro */
+    color: #fff;
+    /* Borde grueso y destacado */
+    border: 3px solid #f4c430; 
+    padding: 20px;
+    margin-bottom: 30px; /* Más espacio entre artículos */
+    /* Quitamos border-radius para un look cuadrado retro */
+    border-radius: 0; 
+    
+    /* Sombra distintiva retro pixelada */
+    box-shadow: 6px 6px 0px #f4c430; 
+    transition: all 0.2s ease-in-out;
+}
+.card h2 a { 
+    color: #f4c430; /* Enlaces amarillos en tarjetas */
+    text-decoration: none; 
+}
+.card h2 a:hover {
+    text-decoration: underline;
+}
+
+.card:hover {
+    transform: translate(-3px, -3px); /* Pequeño desplazamiento */
+    box-shadow: 9px 9px 0px #f4c430; /* La sombra se mantiene en el mismo color */
+}
+
+/* Sección HERO (Home) */
+.hero-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #2c558c; /* Azul medio */
+    color: #fff;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+.hero-btn { 
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #f4c430;
+    color: #0f3460;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.hero-btn:hover {
+    background-color: #e0b429;
+}
+
+/* Mejora la legibilidad del contenido de resumen */
+.card p {
+    line-height: 1.6; /* Mayor espaciado entre líneas */
+    margin-bottom: 15px;
+    text-align: justify; /* Intenta justificar para un bloque de texto más limpio */
+}
+
+/* Enlaces del botón 'Leer más...' */
+.card a:not(h2 a) {
+    display: inline-block;
+    background-color: #f4c430; 
+    color: #0f3460;
+    padding: 6px 12px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 10px;
+    border: 2px solid #0f3460;
+}
+
+
+/* 3. ESTILOS DE FILTROS Y FORMULARIOS (Usados solo en Lista de Artículos y otros formularios) */
+/* Estilo para el formulario de filtros y búsqueda */
+
+.filtro-articulo-retro {
+    background: #0f3460;
+    border: 3px dashed #00ffff; /* Borde punteado retro, cyan brillante */
+    padding: 15px;
+   margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.filtro-articulo-retro input[type="text"],
+.filtro-articulo-retro select,
+.filtro-articulo-retro label {
+    color: #00ffff;
+}
+
+.filtro-articulo-retro input[type="text"],
+.filtro-articulo-retro select {
+    background: #0f3460;
+    border: 1px solid #00ffff;
+    padding: 5px;
+    box-shadow: 2px 2px 0px #00ffff;
+}
+/* Contenedor del formulario de búsqueda/ordenación */
+.filter-form {
+    margin-bottom: 20px;
+    display: flex; 
+    align-items: center; 
+    flex-wrap: wrap; 
+}
+
+/* Campos de formulario (input, select) */
+.form-control, .select-control {
+    padding: 8px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #0f3460;
+    box-sizing: border-box; 
+    margin-bottom: 5px; /* Pequeño margen para wrap *//*
+}
+
+/* Botón principal */
+.btn-primary {
+    padding: 8px 15px;
+    background-color: #f4c430; 
+    color: #0f3460;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-right: 10px; 
+    margin-bottom: 5px; /* Pequeño margen para wrap */
+}
+.btn-primary:hover {
+    background-color: #e0b429;
+}
+
+/* Contenedor de Filtros de Categoría */
+* Contenedor principal de filtros (FILTRO-ARTICULO-RETRO) */
+.filtro-articulo-retro {
+    background: #0f3460;
+    border: 3px dashed #00ffff; /* Borde punteado retro, cyan brillante */
+    padding: 15px;
+    margin-bottom: 30px;
+    display: flex; /* Para poner los campos en línea */
+    flex-wrap: wrap; 
+    gap: 10px 20px;
+    align-items: center;
+}
+
+/* Estilo para los campos de texto y select (Input fields) */
+.filtro-articulo-retro input[type="text"],
+.filtro-articulo-retro select {
+    background: #0f3460;
+    color: #00ffff; /* Texto visible */
+    border: 1px solid #00ffff;
+    padding: 5px;
+    box-shadow: 2px 2px 0px #00ffff;
+    /* Asegura que el color de fondo se aplique a los select/options */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Estilo para las etiquetas de texto */
+.filtro-articulo-retro label {
+    color: #00ffff; /* Etiquetas visibles */
+    font-weight: bold;
+}
+
+/* Botón principal (Usado para aplicar filtros) */
+.btn-primary {
+    padding: 8px 15px;
+    background-color: #f4c430; 
+    color: #0f3460;
+    border: none;
+    border-radius: 0; /* Retro: sin bordes redondeados */
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-right: 10px; 
+    margin-bottom: 5px; 
+    box-shadow: 3px 3px 0px #0f3460; /* Sombra para profundidad */
+}
+.btn-primary:hover {
+    background-color: #e0b429;
+    box-shadow: 4px 4px 0px #0f3460;
+}
